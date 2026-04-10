@@ -1,0 +1,74 @@
+name: misp-modules 
+services:
+  # MISP-modules standard service
+  # misp-modules:
+  #   image: ghcr.io/misp/misp-docker/misp-modules:latest
+  #   container_name: misp-modules
+  #   ports:
+  #     - "6666:6666"  # Raw access (Direct to Python)
+  
+  misp-modules:
+    build:
+      context: .
+      dockerfile: Dockerfile.misp-modules
+      args:
+        - MODULES_REPO=${MODULES_REPO}
+        - MODULES_TAG=${MODULES_TAG:?Missing or outdated .env file, see README.md for instructions}
+        - MODULES_COMMIT=${MODULES_COMMIT}
+        - MODULES_FLAVOR=${MODULES_FLAVOR:-standard}
+    container_name: misp-modules
+    ports:
+      - "6666:6666"  # Raw access (Direct to Python)
+
+  misp-modules-website:
+    build:
+      context: .
+      dockerfile: Dockerfile.website
+      args:
+        - MODULES_REPO=${MODULES_REPO}
+        - MODULES_TAG=${MODULES_TAG}
+    container_name: misp-modules-website
+    restart: always
+    ports:
+      - "7008:7008"
+    environment:
+      - FLASK_APP=main
+      - FLASK_URL=0.0.0.0
+      - FLASK_PORT=7008
+      - MISP_MODULE=misp-modules:6666
+      - SECRET_KEY=any_random_string_here
+      - ADMIN_PASSWORD=misp-admin-123!
+    depends_on:
+      - misp-modules
+
+  misp-modules-cli:
+    build:
+      context: .
+      dockerfile: Dockerfile.cli
+    container_name: misp-modules-cli
+    volumes:
+      - ./misp-config:/root/.config/misp-modules-cli
+      - ./misp-cache:/root/.cache/misp-modules-cli
+    # This overrides the ENTRYPOINT and keeps the container alive
+    entrypoint: ["tail", "-f", "/dev/null"]    
+    restart: always
+    depends_on:
+      - misp-modules
+
+  # Reverse Proxy for handling CORS
+  nginx-proxy:
+    image: nginx:latest
+    container_name: nginx-proxy
+    ports:
+      - "6660:6666" # The proxy port browser access e.g. swagger docs do get to the restricted  6666
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - misp-modules
+
+  # Swagger Editor UI
+  swagger-editor:
+    image: swaggerapi/swagger-editor:latest
+    container_name: swagger-editor
+    ports:
+      - "90:80"

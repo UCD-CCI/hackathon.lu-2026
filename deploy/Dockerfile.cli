@@ -1,0 +1,21 @@
+FROM python:3.12-slim-trixie
+
+# Install curl to grab the script
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+
+# Install the only external dependency the script uses
+RUN pip install --no-cache-dir requests
+
+WORKDIR /app
+
+# 1. Download the raw python script from GitHub
+# 2. Rename it to 'misp-cli' (removing the .py extension for a cleaner command)
+# 3. Make it executable
+RUN curl -sSL https://raw.githubusercontent.com/MISP/misp-modules-cli/main/bin/cli.py -o /usr/local/bin/misp-modules-cli \
+    && chmod +x /usr/local/bin/misp-modules-cli
+
+# Create persistence directories
+RUN mkdir -p /root/.config/misp-modules-cli /root/.cache/misp-modules-cli
+
+# Now you can call 'misp-cli' directly
+ENTRYPOINT ["misp-modules-cli"]

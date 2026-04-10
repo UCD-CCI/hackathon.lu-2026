@@ -1,0 +1,30 @@
+FROM python:3.11-slim
+ARG MODULES_REPO
+ARG MODULES_TAG
+
+# 1. Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    ca-certificates \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# 2. Setup directory
+WORKDIR /opt
+RUN git clone --branch ${MODULES_TAG} --depth 1 --recursive ${MODULES_REPO} misp-modules
+
+WORKDIR /opt/misp-modules/website
+
+# 3. Install Poetry and configure it for Docker
+# No virtual env generated
+RUN pip install --no-cache-dir poetry && \
+    poetry config virtualenvs.create false && \
+    poetry install --no-interaction --no-ansi
+
+# 4. Expose the Website port
+EXPOSE 7008
+
+# 5. Startup Command
+# We run the database initialization and then launch flask.
+# Now when the script calls 'poetry', it will actually find it.
+CMD ["sh", "-c", "mmw db init && flask --app main run --host=0.0.0.0 --port=7008"]
