@@ -1,0 +1,6 @@
+[submodule "misp-modules"]
+	path = misp-modules
+	url = https://github.com/UCD-CCI/misp-modules.git
+[submodule "misp-docker"]
+	path = misp-docker
+	url = https://github.com/UCD-CCI/misp-docker.git
