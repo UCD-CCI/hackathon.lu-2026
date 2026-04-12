@@ -1,32 +1,19 @@
-name: misp-modules 
 services:
-  # MISP-modules standard service
-  # misp-modules:
-  #   image: ghcr.io/misp/misp-docker/misp-modules:latest
-  #   container_name: misp-modules
-  #   ports:
-  #     - "6666:6666"  # Raw access (Direct to Python)
-  
+
   misp-modules:
     build:
-      context: .
-      dockerfile: Dockerfile.misp-modules
+      context: ./misp-modules               # 1. Point Docker into the modules folder inside the submodule
+      dockerfile: ../Dockerfile.misp-modules  # 2. Tell it to use the custom Dockerfile to ensure that the local module is used.
       args:
-        - MODULES_REPO=${MODULES_REPO}
-        - MODULES_TAG=${MODULES_TAG:?Missing or outdated .env file, see README.md for instructions}
-        - MODULES_COMMIT=${MODULES_COMMIT}
         - MODULES_FLAVOR=${MODULES_FLAVOR:-standard}
     container_name: misp-modules
     ports:
-      - "6666:6666"  # Raw access (Direct to Python)
+      - "6666:6666"
 
   misp-modules-website:
     build:
-      context: .
-      dockerfile: Dockerfile.website
-      args:
-        - MODULES_REPO=${MODULES_REPO}
-        - MODULES_TAG=${MODULES_TAG}
+      context: ./misp-modules
+      dockerfile: ../Dockerfile.website
     container_name: misp-modules-website
     restart: always
     ports:
@@ -43,8 +30,8 @@ services:
 
   misp-modules-cli:
     build:
-      context: .
-      dockerfile: Dockerfile.cli
+      context: ./cli_build
+      dockerfile: ../Dockerfile.cli
     container_name: misp-modules-cli
     volumes:
       - ./misp-config:/root/.config/misp-modules-cli

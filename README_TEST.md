@@ -109,8 +109,13 @@ N.B. `misp-modules` runs on port `6666` by default. This port is not accessible 
 
 - `misp-modules-cli` docker contains a misp-modules-cli command to call functionality on `misp-modules` container 
     - Run misp-modules-cli command from command line of host of docker stack
+      - run the value `circl.lu` against all the modules 
       ```
       docker exec -it misp-modules-cli misp-modules-cli --url http://misp-modules:6666 --value "www.circl.lu"
+      ```
+      - run the value `circl.lu` against the `dns` module 
+      ```
+      docker exec -it misp-modules-cli misp-modules-cli --url http://misp-modules:6666 --value circl.lu --module dns
       ```
 
     - Run misp-modules-cli command from inside the docker container

@@ -1,2 +1,9 @@
 .vscode
-deploy/.env
+misp-config
+misp-cache
+ssl
+configs
+custom
+files
+gnupg
+logs

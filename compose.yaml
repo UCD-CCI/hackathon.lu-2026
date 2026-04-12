@@ -1,0 +1,25 @@
+name: misp
+services:
+  # --- Clean Names & Path Fixes for Standard Run ---
+  misp-core:
+    container_name: misp-core
+    build:
+      context: ./misp-docker/core  # <-- FIX: Points Docker to the correct submodule folder
+
+  misp-guard:
+    build:
+      context: ./misp-docker/guard # <-- FIX: Points Docker to the correct submodule folder
+  
+  db:
+    container_name: db
+    
+  redis:
+    container_name: redis
+
+  mail:
+    container_name: mail
+
+  misp-modules:
+    container_name: misp-modules
+    build:
+      context: ./misp-docker/modules

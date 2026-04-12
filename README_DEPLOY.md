@@ -1,0 +1,84 @@
+# MISP-Modules (AI) - Deploy
+
+## 1. Requirements
+- docker
+- curl
+
+## 2. Security 
+- Ensure that you deploy with appropriate firewall settings as container security is not documented in this session
+
+## 3. Deploy 
+In all cases it is recommend that you deploy in a fully security environment
+
+To deploy a working version of MISP complete the following steps 
+- Clone this repo
+- Copy `template.env` to `.env`
+- Make the necessary security changes to `.env` as indicated in [documentation](https://github.com/MISP/misp-docker/blob/master/README.md) 
+- Deploy with the following command suited to your needs
+  - MISP
+  - MISP with misp-modules dev tools 
+
+### 3.1. MISP
+This is a layered configuration deployment 
+1. standard MISP deployment offered by an unedited fork [misp-docker](https://github.com/MISP/misp-docker/blob/master/docker-compose.yml)
+2. compose.yaml - this offers shorter naming of the containers and builds `misp-core` `misp-guard` and `misp-modules` based on a submodule of a fork of `misp-modules`
+```
+docker compose up -d
+```
+
+### 3.2. MISP with misp-mdoules dev tools
+
+This is a layered configuration deployment involving the above configuration layers plus
+- 3. Additional containers specified in the container stack below.
+```
+docker compose -project-name misp --project-directory . -f ./misp-docker/docker-compose.yml -f compose.yaml -f compose.dev.yaml up -d --build
+```
+
+## 4. Container Stack 
+
+| container name       | URL                    | Repo (original)                                         | Comment                                                                                                            |
+| -------------------- | ---------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| misp-modules         | http://localhost:6666/ | https://github.com/MISP/misp-modules/tree/main          | No access from web browser due to historical use of `6666` for IRC chat. Use proxy port `6660`                      |
+| misp-modules-website | http://localhost:7008/ | https://github.com/MISP/misp-modules/tree/main/website) | Runs in a separate container showing [command history](http://localhost:7008/history_session)                      |
+| nginx                | http://localhost:6660/ | https://hub.docker.com/_/nginx                          | Reverse proxy to allow browser access on port `6660` to services provided by misp-modules container on port `6666` |
+| misp-modules-cli     | n/a                    | https://github.com/MISP/misp-modules-cli                | CLI tool to interact with MISP-modules                                                                             |
+| swagger-docs         | http://localhost:90/   | https://hub.docker.com/r/swaggerapi/swagger-editor      | Web interface to `misp-modules` via nginx proxy via port `6660`                                                    |
+
+See [README_TEST.md](README_TEST.md) to confirm that these services are operational.
+
+## 5. Post Deployment Config
+---
+- swagger-docs container on http://localhost:90/ 
+  - paste the output of http://localhost:6666/openapi.json into the editor window of http://localhost:90/  
+  - Ensure that `servers` key in openapi spec is updated as follows to avoid CORS error. `6666` is the location of the `misp-modules` container but `6660` is the access route through nginx to add necessary headers to avoid CORS error when contacting from browser 
+
+    ```
+      "servers": [
+        {
+          "url": "http://localhost:6660"
+        }
+      ],
+    ```
+
+## 6. Tool to monitor docker container stack
+Consider using portainer to view development stack:
+- portainer 
+  - consider [deploying portainer](https://docs.portainer.io/start/install/server/docker/linux#deployment) on as a separate docker to allow you to monitor your stack health
+  - Docker deployment `misp-modules` [portainer stack view](https://localhost:9443/)
+
+## 7. API key configuration
+
+- This is controlled by MISP (@TODO)
+
+## 8. Verify submodules are present 
+
+Ensure that the expected response is achieved.
+```
+>cat .gitmodules
+[submodule "misp-modules"]
+        path = misp-modules
+        url = https://github.com/UCD-CCI/misp-modules.git
+[submodule "misp-docker"]
+        path = misp-docker
+        url = https://github.com/UCD-CCI/misp-docker.git
+```
