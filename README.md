@@ -10,6 +10,8 @@ should extend functionality to MISP/AIL. AI services should be local or on a tru
 
 ## 2. Objectives
 1. Deploy [MISP](https://www.misp-project.org/documentation/) using [docker-misp](https://github.com/MISP/misp-docker) with a stack defined in [docker-compose.yml](https://github.com/MISP/misp-docker/blob/master/docker-compose.yml) (mail, redis, mariabd, misp-core, misp-modules, misp-guard) 
+   - RESOURCES
+     - [README_DEPLOY.md](deploy/README_DEPLOY.md) 
 2. Manage dependencies for new `misp-modules` in 
    - `misp-modules` container using `pip install` (temporary)
    - [misp-modules](https://github.com/MISP/misp-modules/) fork by editing [pyproject.toml](https://github.com/MISP/misp-modules/blob/main/pyproject.toml)
@@ -20,7 +22,7 @@ should extend functionality to MISP/AIL. AI services should be local or on a tru
    - on [misp-modules](https://github.com/MISP/misp-modules/) repo
      - RESOURCES
        - How to add your own MISP Module: https://misp.github.io/misp-modules/contribute/ 
-       - [README_TEST.md](develop/README_TEST.md
+       - [README_TEST.md](develop/README_TEST.md)
 4. Update documentation on new `misp-module` on [MISP Modules Documentation](https://misp.github.io/misp-modules/) by editing [misp-modules](https://github.com/MISP/misp-modules/tree/main/documentation) 
 
 ## 3. Requirements
