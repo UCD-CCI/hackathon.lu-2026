@@ -28,13 +28,10 @@ docker exec -it misp-modules pip install -r < /dev/stdin requirements.txt
 ```
 
 ### 1.2. Manage dependencies in misp-modules fork
-**N.B** Required management of docker build in related repos 
+This repo allows you to make changes to local submodules of `misp-modules` and `misp-docker` to simplify your deployment process. 
 
-- Fork [misp-modules](https://github.com/MISP/misp-modules)
-  - update [project.toml](https://github.com/MISP/misp-modules/blob/main/pyproject.toml) to include your new desired dependencies   
-- Fork [misp-docker](https://github.com/MISP/misp-docker)  
-  - Update `misp-module` service in [docker-compose](https://github.com/MISP/misp-docker/blob/master/docker-compose.yml#L338) to dynamically build misp-modules from your new fork
-  -  Deploy with `docker-compose up --build -d`
-  - N.B. ensure that you have correctly configured your .env (based on [template.env](https://github.com/MISP/misp-docker/blob/master/template.env))file correctly based on correctly
-
-## misp-modules - writing a new module 
+- [misp-modules](./misp-modules)
+  - update [project.toml](./misp-modules/pyproject.toml) to include your new desired dependencies   
+- [Dockerfile.misp-modules](Dockerfile.misp-modules) is designed to dynamically build [misp-modules](./misp-modules/) submodule when you make changes  
+  - See [README_DEPLOY.md](README_DEPLOY.md) for deploy options.
+  - N.B. ensure that you have correctly configured your .env which is generated from [template.env](template.env)
