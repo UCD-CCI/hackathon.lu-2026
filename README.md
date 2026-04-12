@@ -17,10 +17,10 @@ should extend functionality to MISP/AIL. AI services should be local or on a tru
      - [README_MANAGE_DEPENDENCIES.md](develop/README_MANAGE_DEPENDENCIES.md)
 3. Create new `misp-modules` AI and non-AI
    - on `misp-modules` host and attach them with bind-mounts to the docker container
-   - on [misp-modules](https://github.com/MISP/misp-modules/)
+   - on [misp-modules](https://github.com/MISP/misp-modules/) repo
      - RESOURCES
        - How to add your own MISP Module: https://misp.github.io/misp-modules/contribute/ 
-       - [README_TEST.md](test/README_TEST.md
+       - [README_TEST.md](develop/README_TEST.md
 4. Update documentation on new `misp-module` on [MISP Modules Documentation](https://misp.github.io/misp-modules/) by editing [misp-modules](https://github.com/MISP/misp-modules/tree/main/documentation) 
 
 ## 3. Requirements
