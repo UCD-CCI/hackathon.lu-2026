@@ -38,7 +38,7 @@ should extend functionality to MISP/AIL. AI services should be local or on a tru
 - Basic   
 
 ## 4. Security Note
-- All actions in this topic are recommended to take place on a host which is secured inside a VPN or on your local machine with appropriate firewall settings. No warranty is provided on the actions described here or deployemnt configurations.
+- All actions in this topic are recommended to take place on a host which is secured inside a VPN or on your local machine with appropriate firewall settings. No warranty is provided on the actions described here or deployment configurations.
 
 ## 5. Related Repos
 - MISP modules repo - focused area of work

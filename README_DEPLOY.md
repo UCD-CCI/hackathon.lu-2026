@@ -14,6 +14,13 @@ To deploy a working version of MISP complete the following steps
 - Clone this repo
 - Copy `template.env` to `.env`
 - Make the necessary security changes to `.env` as indicated in [documentation](https://github.com/MISP/misp-docker/blob/master/README.md) 
+- These are the min changes on a fully locked down system running on your localhost with firewall on. 
+  ```
+  ADMIN_EMAIL=
+  ADMIN_ORG=
+  ADMIN_PASSWORD=
+  BASE_URL=
+  ```
 - Deploy with the following command suited to your needs
   - MISP
   - MISP with misp-modules dev tools 
