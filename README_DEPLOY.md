@@ -48,8 +48,12 @@ docker compose --project-name misp --project-directory . -f ./misp-docker/docker
 ```
 Install using Makefile with 3 phases (pull, build, up). This ensures that `misp-core` and `misp-guard` are **not** build from source
 ```
-make
+make dev
 ``` 
+To take down 
+```
+make down
+```
 
 ## 4. Container Stack 
 
