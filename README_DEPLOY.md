@@ -12,6 +12,9 @@ In all cases it is recommend that you deploy in a fully security environment
 
 To deploy a working version of MISP complete the following steps 
 - Clone this repo
+```
+git clone --recursive https://github.com/UCD-CCI/hackathon.lu-2026.git
+```
 - Copy `template.env` to `.env`
 - Make the necessary security changes to `.env` as indicated in [documentation](https://github.com/MISP/misp-docker/blob/master/README.md) 
 - These are the min changes on a fully locked down system running on your localhost with firewall on. 
@@ -32,14 +35,21 @@ This is a layered configuration deployment
 ```
 docker compose up -d
 ```
+warning - this will build a lot of components from source.
 
-### 3.2. MISP with misp-mdoules dev tools
+### 3.2. MISP with misp-modules dev tools
 
 This is a layered configuration deployment involving the above configuration layers plus
 - 3. Additional containers specified in the container stack below.
+
+Install everything from source
 ```
-docker compose -project-name misp --project-directory . -f ./misp-docker/docker-compose.yml -f compose.yaml -f compose.dev.yaml up -d --build
+docker compose --project-name misp --project-directory . -f ./misp-docker/docker-compose.yml -f compose.yaml -f compose.dev.yaml up -d --build
 ```
+Install using Makefile with 3 phases (pull, build, up). This ensures that `misp-core` and `misp-guard` are **not** build from source
+```
+make
+``` 
 
 ## 4. Container Stack 
 
