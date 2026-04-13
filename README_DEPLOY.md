@@ -42,7 +42,7 @@ warning - this will build a lot of components from source.
 This is a layered configuration deployment involving the above configuration layers plus
 - Additional containers specified in the container stack below.
 
-#### MISP-forms config 
+#### 3.2.1. MISP-forms config 
 
 See https://github.com/UCD-CCI/MISP-Forms for details 
 
@@ -59,26 +59,25 @@ FLASK_DEBUG=0
 MAX_CONTENT_LENGTH_MB=5
 LOG_LEVEL=INFO
 ```
-- Create a file called `misp-keys.json` in the root
+- Create a file called `misp_keys.json` in the root containing the following json:
 ```json
 {
     "organistion_name": "misp-apikey"
 }
 ```
-
 - start the stack using the `make` commands below then return this section to complete misp-forms setup
 
 Final steps of misp-forms set up
 - In MISP  create a user and a api-key for access for misp-forms to MISP
-- update the `misp-apikey` in `misp-keys.json`
+- update the `misp-apikey` in `misp_keys.json`
 - restart the misp-forms container
-- 
-#### 3.2.1. Slow - install everything from source
+
+#### 3.2.2. Slow - install everything from source
 Install everything from source
 ```
 docker compose --project-name misp --project-directory . -f ./misp-docker/docker-compose.yml -f compose.yaml -f compose.dev.yaml up -d --build
 ```
-#### 3.2.2. Faster- install using a 3 phase Makefile
+#### 3.2.3. Faster- install using a 3 phase Makefile
 
 Install using Makefile with 3 phases (pull, build, up). This ensures that `misp-core` and `misp-guard` are **not** build from source
 ```
@@ -89,16 +88,16 @@ To take down
 make down
 ```
 
-
 ## 4. Container Stack 
 
-| container name       | URL                    | Repo (original)                                         | Comment                                                                                                            |
-| -------------------- | ---------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| misp-modules         | http://localhost:6666/ | https://github.com/MISP/misp-modules/tree/main          | No access from web browser due to historical use of `6666` for IRC chat. Use proxy port `6660`                      |
-| misp-modules-website | http://localhost:7008/ | https://github.com/MISP/misp-modules/tree/main/website) | Runs in a separate container showing [command history](http://localhost:7008/history_session)                      |
-| nginx                | http://localhost:6660/ | https://hub.docker.com/_/nginx                          | Reverse proxy to allow browser access on port `6660` to services provided by misp-modules container on port `6666` |
-| misp-modules-cli     | n/a                    | https://github.com/MISP/misp-modules-cli                | CLI tool to interact with MISP-modules                                                                             |
-| swagger-docs         | http://localhost:90/   | https://hub.docker.com/r/swaggerapi/swagger-editor      | Web interface to `misp-modules` via nginx proxy via port `6660`                                                    |
+| container name       | URL                    | Repo (original)                                        | Comment                                                                                                            |
+| -------------------- | ---------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| misp-modules         | http://localhost:6666/ | https://github.com/MISP/misp-modules/tree/main         | No access from web browser due to historical use of `6666` for IRC chat. Use proxy port `6660`                     |
+| misp-modules-website | http://localhost:7008/ | https://github.com/MISP/misp-modules/tree/main/website | Runs in a separate container showing [command history](http://localhost:7008/history_session)                      |
+| nginx                | http://localhost:6660/ | https://hub.docker.com/_/nginx                         | Reverse proxy to allow browser access on port `6660` to services provided by misp-modules container on port `6666` |
+| misp-modules-cli     | n/a                    | https://github.com/MISP/misp-modules-cli               | CLI tool to interact with MISP-modules                                                                             |
+| swagger-docs         | http://localhost:90/   | https://hub.docker.com/r/swaggerapi/swagger-editor     | Web interface to `misp-modules` via nginx proxy via port `6660`                                                    |
+| misp-forms           | http://localhost:5000/ | https://github.com/UCD-CCI/MISP-Forms                  | Simple from interface to `misp-core` to allow easy event creation                                                  |
 
 See [README_TEST.md](README_TEST.md) to confirm that these services are operational.
 
