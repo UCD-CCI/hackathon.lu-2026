@@ -8,3 +8,6 @@ files
 gnupg
 logs
 .env
+..env.swp
+.env.misp-forms
+misp_keys.json

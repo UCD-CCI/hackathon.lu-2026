@@ -10,6 +10,18 @@ services:
     ports:
       - "6666:6666"
 
+  misp_forms:
+    container_name: misp-forms
+    build:
+      context: https://github.com/UCD-CCI/MISP-Forms.git
+    restart: always
+    ports:
+      - "5000:5000"
+    env_file:
+        - .env.misp-forms
+    volumes:
+      - ./misp_keys.json:/app/misp_keys.json
+
   misp-modules-website:
     build:
       context: ./misp-modules
