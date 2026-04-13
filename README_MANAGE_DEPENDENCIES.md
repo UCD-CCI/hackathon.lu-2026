@@ -1,4 +1,4 @@
-# MISP-modules (AI) - MANAGE DEPENDENCIES
+# MISP-Modules (AI) - MANAGE DEPENDENCIES
 
 ## 1. modules-modules python dependency management
 
