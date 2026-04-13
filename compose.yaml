@@ -3,13 +3,16 @@ services:
   # --- Clean Names & Path Fixes for Standard Run ---
   misp-core:
     container_name: misp-core
+    image: ${REGISTRY_MIRROR_URL:-}ghcr.io/misp/misp-docker/misp-core:${CORE_RUNNING_TAG:-latest}
     build:
-      context: ./misp-docker/core  # <-- FIX: Points Docker to the correct submodule folder
+      context: ./misp-docker/core
 
   misp-guard:
+    container_name: misp-guard
+    image: ${REGISTRY_MIRROR_URL:-}ghcr.io/misp/misp-docker/misp-guard:${GUARD_RUNNING_TAG:-latest}
     build:
-      context: ./misp-docker/guard # <-- FIX: Points Docker to the correct submodule folder
-  
+      context: ./misp-docker/guard
+
   db:
     container_name: db
     
