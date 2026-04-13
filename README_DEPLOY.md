@@ -57,6 +57,14 @@ To take down
 ```
 make down
 ```
+##### MISP-forms config 
+
+See https://github.com/UCD-CCI/MISP-Forms for details 
+
+1. Follow [instructions](https://github.com/UCD-CCI/MISP-Forms?tab=readme-ov-file#misp_keysjson) on the creation of api key on MISP instance
+
+You will need to restart this container to accesses it 
+- Steps TBC
 
 ## 4. Container Stack 
 
