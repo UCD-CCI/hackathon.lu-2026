@@ -7,3 +7,4 @@ custom
 files
 gnupg
 logs
+.env
