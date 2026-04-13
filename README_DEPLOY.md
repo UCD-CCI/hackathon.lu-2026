@@ -13,7 +13,7 @@ In all cases it is recommend that you deploy in a fully security environment
 To deploy a working version of MISP complete the following steps 
 - Clone this repo
 ```
-git clone --recursive https://github.com/UCD-CCI/hackathon.lu-2026.git
+git clone --recursive git@github.com:UCD-CCI/hackathon.lu-2026.git
 ```
 - Copy `template.env` to `.env`
 - Make the necessary security changes to `.env` as indicated in [documentation](https://github.com/MISP/misp-docker/blob/master/README.md) 
