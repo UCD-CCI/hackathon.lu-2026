@@ -42,6 +42,37 @@ warning - this will build a lot of components from source.
 This is a layered configuration deployment involving the above configuration layers plus
 - Additional containers specified in the container stack below.
 
+#### MISP-forms config 
+
+See https://github.com/UCD-CCI/MISP-Forms for details 
+
+- Copy `template.env.misp-forms` to `.env.misp-forms`
+- Update this to the following values 
+```
+MISP_URL=https://misp-core
+MISP_API_KEY=misp-key
+MISP_VERIFY_SSL="false"
+FLASK_SECRET_KEY=
+LOOKYLOO_URL=
+FLASK_ENV=production
+FLASK_DEBUG=0
+MAX_CONTENT_LENGTH_MB=5
+LOG_LEVEL=INFO
+```
+- Create a file called `misp-keys.json` in the root
+```json
+{
+    "organistion_name": "misp-apikey"
+}
+```
+
+- start the stack using the `make` commands below then return this section to complete misp-forms setup
+
+Final steps of misp-forms set up
+- In MISP  create a user and a api-key for access for misp-forms to MISP
+- update the `misp-apikey` in `misp-keys.json`
+- restart the misp-forms container
+- 
 #### 3.2.1. Slow - install everything from source
 Install everything from source
 ```
@@ -57,14 +88,7 @@ To take down
 ```
 make down
 ```
-##### MISP-forms config 
 
-See https://github.com/UCD-CCI/MISP-Forms for details 
-
-1. Follow [instructions](https://github.com/UCD-CCI/MISP-Forms?tab=readme-ov-file#misp_keysjson) on the creation of api key on MISP instance
-
-You will need to restart this container to accesses it 
-- Steps TBC
 
 ## 4. Container Stack 
 
